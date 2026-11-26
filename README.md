@@ -16,7 +16,7 @@ Aplikasi perencana rute pengiriman harian untuk kurir UMKM lokal. Sistem ini men
   * Implementasi algoritma pencarian inti ($A^*$ Search & Greedy Best-First Search).
   * Manajemen repositori Git dan kontrol alur milestone proyek.
 
-* **[Nama Temen Kelompok]** (NIM: [NIM Temen Kelompok]) — *LLM Engineer, Data, Evaluation, Ethics & Documentation*
+* **Muhammad Arya Faadhilah** (NIM: 105225002) — *LLM Engineer, Data, Evaluation, Ethics & Documentation*
   * Integrasi API Generative AI / LLM dan *prompt engineering* untuk generator notifikasi pelanggan.
   * Penyusunan skenario data uji lokasi dan eksekusi pengujian metrik rute.
   * Evaluasi etika (beban kerja kurir & privasi lokasi) serta penyusunan dokumentasi laporan.
