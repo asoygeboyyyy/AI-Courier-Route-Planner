@@ -1,0 +1,64 @@
+{
+  "id": "S6",
+  "deskripsi": "Melingkar mengelilingi depot, banyak jarak seri",
+  "satuan_koordinat": "km",
+  "kecepatan_kmh": 20,
+  "depot": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "titik": [
+    {
+      "id": "D1",
+      "x": 5.0,
+      "y": 0.0,
+      "nama_pelanggan": "Pelanggan 1"
+    },
+    {
+      "id": "D2",
+      "x": 3.5,
+      "y": 3.5,
+      "nama_pelanggan": "Pelanggan 2"
+    },
+    {
+      "id": "D3",
+      "x": 0.0,
+      "y": 5.0,
+      "nama_pelanggan": "Pelanggan 3"
+    },
+    {
+      "id": "D4",
+      "x": -3.5,
+      "y": 3.5,
+      "nama_pelanggan": "Pelanggan 4"
+    },
+    {
+      "id": "D5",
+      "x": -5.0,
+      "y": 0.0,
+      "nama_pelanggan": "Pelanggan 5"
+    },
+    {
+      "id": "D6",
+      "x": -3.5,
+      "y": -3.5,
+      "nama_pelanggan": "Pelanggan 6"
+    },
+    {
+      "id": "D7",
+      "x": 0.0,
+      "y": -5.0,
+      "nama_pelanggan": "Pelanggan 7"
+    },
+    {
+      "id": "D8",
+      "x": 3.5,
+      "y": -3.5,
+      "nama_pelanggan": "Pelanggan 8"
+    }
+  ],
+  "acuan_awal": {
+    "biaya_optimal_km": 36.605,
+    "catatan": "Dari skrip verifikasi awal; harus direproduksi oleh implementasi M3."
+  }
+}

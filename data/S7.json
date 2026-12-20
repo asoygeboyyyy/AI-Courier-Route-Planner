@@ -1,0 +1,22 @@
+{
+  "id": "S7",
+  "deskripsi": "Kasus tepi: satu titik",
+  "satuan_koordinat": "km",
+  "kecepatan_kmh": 20,
+  "depot": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "titik": [
+    {
+      "id": "D1",
+      "x": 4.0,
+      "y": 3.0,
+      "nama_pelanggan": "Pelanggan 1"
+    }
+  ],
+  "acuan_awal": {
+    "biaya_optimal_km": 10.0,
+    "catatan": "Dari skrip verifikasi awal; harus direproduksi oleh implementasi M3."
+  }
+}

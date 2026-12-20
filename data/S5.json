@@ -1,0 +1,76 @@
+{
+  "id": "S5",
+  "deskripsi": "Acak seragam (seed 42, rentang 1-12), batas atas n",
+  "satuan_koordinat": "km",
+  "kecepatan_kmh": 20,
+  "depot": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "titik": [
+    {
+      "id": "D1",
+      "x": 8.0,
+      "y": 1.3,
+      "nama_pelanggan": "Pelanggan 1"
+    },
+    {
+      "id": "D2",
+      "x": 4.0,
+      "y": 3.5,
+      "nama_pelanggan": "Pelanggan 2"
+    },
+    {
+      "id": "D3",
+      "x": 9.1,
+      "y": 8.4,
+      "nama_pelanggan": "Pelanggan 3"
+    },
+    {
+      "id": "D4",
+      "x": 10.8,
+      "y": 2.0,
+      "nama_pelanggan": "Pelanggan 4"
+    },
+    {
+      "id": "D5",
+      "x": 5.6,
+      "y": 1.3,
+      "nama_pelanggan": "Pelanggan 5"
+    },
+    {
+      "id": "D6",
+      "x": 3.4,
+      "y": 6.6,
+      "nama_pelanggan": "Pelanggan 6"
+    },
+    {
+      "id": "D7",
+      "x": 1.3,
+      "y": 3.2,
+      "nama_pelanggan": "Pelanggan 7"
+    },
+    {
+      "id": "D8",
+      "x": 8.1,
+      "y": 7.0,
+      "nama_pelanggan": "Pelanggan 8"
+    },
+    {
+      "id": "D9",
+      "x": 3.4,
+      "y": 7.5,
+      "nama_pelanggan": "Pelanggan 9"
+    },
+    {
+      "id": "D10",
+      "x": 9.9,
+      "y": 1.1,
+      "nama_pelanggan": "Pelanggan 10"
+    }
+  ],
+  "acuan_awal": {
+    "biaya_optimal_km": 34.629,
+    "catatan": "Dari skrip verifikasi awal; harus direproduksi oleh implementasi M3."
+  }
+}

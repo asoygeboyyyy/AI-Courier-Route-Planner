@@ -1,0 +1,52 @@
+{
+  "id": "S3",
+  "deskripsi": "Dua klaster (dekat dan jauh dari depot)",
+  "satuan_koordinat": "km",
+  "kecepatan_kmh": 20,
+  "depot": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "titik": [
+    {
+      "id": "D1",
+      "x": 2.0,
+      "y": 1.0,
+      "nama_pelanggan": "Pelanggan 1"
+    },
+    {
+      "id": "D2",
+      "x": 3.0,
+      "y": 2.0,
+      "nama_pelanggan": "Pelanggan 2"
+    },
+    {
+      "id": "D3",
+      "x": 2.0,
+      "y": 3.0,
+      "nama_pelanggan": "Pelanggan 3"
+    },
+    {
+      "id": "D4",
+      "x": 9.0,
+      "y": 8.0,
+      "nama_pelanggan": "Pelanggan 4"
+    },
+    {
+      "id": "D5",
+      "x": 10.0,
+      "y": 9.0,
+      "nama_pelanggan": "Pelanggan 5"
+    },
+    {
+      "id": "D6",
+      "x": 8.0,
+      "y": 9.0,
+      "nama_pelanggan": "Pelanggan 6"
+    }
+  ],
+  "acuan_awal": {
+    "biaya_optimal_km": 27.641,
+    "catatan": "Dari skrip verifikasi awal; harus direproduksi oleh implementasi M3."
+  }
+}

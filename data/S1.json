@@ -1,0 +1,34 @@
+{
+  "id": "S1",
+  "deskripsi": "Sanity check: persegi sederhana",
+  "satuan_koordinat": "km",
+  "kecepatan_kmh": 20,
+  "depot": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "titik": [
+    {
+      "id": "D1",
+      "x": 2.0,
+      "y": 0.0,
+      "nama_pelanggan": "Pelanggan 1"
+    },
+    {
+      "id": "D2",
+      "x": 2.0,
+      "y": 2.0,
+      "nama_pelanggan": "Pelanggan 2"
+    },
+    {
+      "id": "D3",
+      "x": 0.0,
+      "y": 2.0,
+      "nama_pelanggan": "Pelanggan 3"
+    }
+  ],
+  "acuan_awal": {
+    "biaya_optimal_km": 8.0,
+    "catatan": "Dari skrip verifikasi awal; harus direproduksi oleh implementasi M3."
+  }
+}

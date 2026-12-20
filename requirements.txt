@@ -1,0 +1,2 @@
+# Dependensi proyek. Tambahkan paket klien LLM yang dipilih tim pada Milestone 3/4.
+pytest>=7.0

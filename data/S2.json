@@ -1,0 +1,46 @@
+{
+  "id": "S2",
+  "deskripsi": "Acak seragam (seed 7, rentang 1-9)",
+  "satuan_koordinat": "km",
+  "kecepatan_kmh": 20,
+  "depot": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "titik": [
+    {
+      "id": "D1",
+      "x": 3.6,
+      "y": 2.2,
+      "nama_pelanggan": "Pelanggan 1"
+    },
+    {
+      "id": "D2",
+      "x": 6.2,
+      "y": 1.6,
+      "nama_pelanggan": "Pelanggan 2"
+    },
+    {
+      "id": "D3",
+      "x": 5.3,
+      "y": 3.9,
+      "nama_pelanggan": "Pelanggan 3"
+    },
+    {
+      "id": "D4",
+      "x": 1.5,
+      "y": 5.1,
+      "nama_pelanggan": "Pelanggan 4"
+    },
+    {
+      "id": "D5",
+      "x": 1.3,
+      "y": 4.5,
+      "nama_pelanggan": "Pelanggan 5"
+    }
+  ],
+  "acuan_awal": {
+    "biaya_optimal_km": 18.659,
+    "catatan": "Dari skrip verifikasi awal; harus direproduksi oleh implementasi M3."
+  }
+}

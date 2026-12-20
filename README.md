@@ -1,49 +1,129 @@
 # 🛵 Perencana Rute Kurir UMKM (AI Route Planner)
 
-> **Proyek Mini AI — Mata Kuliah Kecerdasan Artifisial (52336)**  
-> Program Studi Ilmu Komputer, Universitas Pertamina
+> **Proyek Mini AI — Mata Kuliah Kecerdasan Artifisial (52336)**
+> Program Studi Ilmu Komputer, Universitas Pertamina · Semester Ganjil 2026/2027
+> Dosen Pengampu: Ade Irawan, Ph.D.
 
 ---
 
 ## 📌 Deskripsi Proyek
-Aplikasi perencana rute pengiriman harian untuk kurir UMKM lokal. Sistem ini mengoptimalkan urutan kunjungan alamat pengiriman untuk meminimalkan jarak tempuh dan waktu perjalanan, serta mengintegrasikan LLM untuk merancang notifikasi status pengiriman dan estimasi waktu tiba (ETA) ke pelanggan secara otomatis.
+
+Perencana rute pengiriman harian untuk kurir UMKM lokal. Sistem menentukan urutan kunjungan alamat pengiriman **dari depot dan kembali ke depot** dengan total jarak minimum, memakai pencarian ruang keadaan: $A^{*}$ (teknik inti), dibandingkan dengan Greedy Best-First Search dan Uniform-Cost Search (UCS). Hasil rute dan estimasi waktu tiba (ETA) kemudian dipakai LLM untuk menyusun **draf** pesan notifikasi yang ramah untuk pelanggan.
+
+**Pengguna sasaran:** kurir pengiriman mandiri UMKM dan pemilik usaha UMKM lokal.
+
+**Tujuan:**
+- Mengimplementasikan $A^{*}$, Greedy Best-First Search, dan UCS pada ruang keadaan rute kurir.
+- Membandingkan kinerja berdasarkan total jarak (*path cost*), jumlah simpul diekspansi (*nodes expanded*), dan waktu.
+- Mengintegrasikan LLM untuk draf notifikasi status pengiriman dan ETA.
 
 ---
 
-## 👥 Anggota Kelompok & Pembagian Peran
+## 👥 Anggota Kelompok & Peran
+
 * **Muhammad Hafidz Al Ahad** (NIM: 105225007) — *Project Lead & Algorithm Engineer*
-  * Formulasi *state space* dan perancangan fungsi heuristik.
-  * Implementasi algoritma pencarian inti ($A^*$ Search & Greedy Best-First Search).
-  * Manajemen repositori Git dan kontrol alur milestone proyek.
-
+  * *State space*, PEAS, heuristik, dan implementasi algoritma pencarian inti.
+  * Manajemen repositori Git dan kontrol alur milestone.
 * **Muhammad Arya Faadhilah** (NIM: 105225002) — *LLM Engineer, Data, Evaluation, Ethics & Documentation*
-  * Integrasi API Generative AI / LLM dan *prompt engineering* untuk generator notifikasi pelanggan.
-  * Penyusunan skenario data uji lokasi dan eksekusi pengujian metrik rute.
-  * Evaluasi etika (beban kerja kurir & privasi lokasi) serta penyusunan dokumentasi laporan.
+  * Integrasi LLM dan *prompt engineering* untuk draf notifikasi.
+  * Skenario data uji dan eksekusi pengujian metrik rute.
+  * Evaluasi etika (beban kerja kurir dan privasi data pelanggan) serta dokumentasi/README.
 
 ---
 
-## 🛠️ Teknik AI yang Digunakan
-1. **Algoritma Pencarian Inti:** 
-   * $A^*$ Search (menggunakan *path cost* $g(n)$ dan heuristik $h(n)$).
-   * Greedy Best-First Search (sebagai *baseline* pembanding).
-2. **Fungsi Heuristik:** *Euclidean Distance* $\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$ antar titik lokasi.
-3. **Generative AI / LLM:** Pembangkit pesan teks notifikasi WhatsApp/SMS otomatis berisi update posisi kurir dan ETA.
+## 🧩 Formulasi Masalah
+
+| Komponen | Definisi |
+| --- | --- |
+| **State** | (posisi kurir $c$, himpunan titik belum dikunjungi $U$) |
+| **Initial State** | Kurir di depot, $U=\{D_1,\dots,D_n\}$ |
+| **Actions** | Pilih $D_i \in U$ sebagai tujuan berikutnya; jika $U=\varnothing$, satu-satunya aksi adalah kembali ke depot |
+| **Goal Test** | $U=\varnothing$ dan kurir telah kembali ke depot |
+| **Path Cost** $g(n)$ | Total jarak Euclidean akumulatif (km) dari depot |
+| **Pencarian** | *Graph search* dengan *explored set* pada kunci $(c, U)$; jumlah state maksimum $n\cdot 2^{n-1}+2$ |
+
+### Heuristik
+
+* **h1** (dari proposal M1): jarak garis lurus ke titik terdekat yang belum dikunjungi.
+
+  $$h_1(n)=\min_{D_i \in U} d(c, D_i)$$
+
+  Jika $U=\varnothing$ dan kurir belum di depot, $h_1(n)=d(c,\text{depot})$; pada goal, $h_1(n)=0$.
+* **h2** (usulan penguat pada M2): bobot *minimum spanning tree* dari $U \cup \{c, \text{depot}\}$.
+
+Keduanya *admissible* dan *consistent*; buktinya ada pada Bagian 4 dokumen M2 (`docs/`).
 
 ---
 
-## 📐 Pemodelan Agen (PEAS)
-* **Performance Measure:** Minimasi total jarak tempuh (*path cost*), efisiensi *node* diekspansi, dan kejelasan pesan notifikasi LLM.
-* **Environment:** Graf matriks koordinat 2D depot toko dan titik pengiriman pelanggan.
-* **Actuators:** Modul penentu urutan rute dan generator draf notifikasi LLM.
-* **Sensors:** Masukan koordinat lokasi pengiriman dan daftar status alamat.
+## 🚧 Batasan Masalah
+
+- Satu kurir dan satu depot; $n \le 10$ titik per sesi.
+- Tanpa *time window* dan batas kapasitas muatan.
+- Koordinat sintetis 2D dengan jarak Euclidean; kecepatan kurir konstan (20 km/jam) untuk menghitung ETA.
+- Data pelanggan berupa **data dummy/anonim**; tidak ada data pribadi yang dikirim ke layanan AI pihak ketiga.
+- Keluaran LLM berupa **draf pesan**, bukan pengiriman nyata.
+
+---
+
+## 🤖 Komponen LLM
+
+LLM hanya menyusun bahasa pesan; **rute dan ETA selalu dari algoritma**. Masukan LLM tidak memuat koordinat atau alamat. Keluaran divalidasi (angka/ETA cocok, ≤ 60 kata, tanpa alamat/telepon, menyebut nama pelanggan); bila gagal setelah 2 kali *retry*, dipakai template statis. Rincian ada pada Bagian 5 dokumen M2.
+
+---
+
+## 🧪 Skenario Uji
+
+Skenario tersimpan sebagai JSON di `data/` (koordinat dalam km; depot di (0, 0)).
+
+| ID | n | Pola |
+| --- | --- | --- |
+| S1 | 3 | Persegi sederhana (*sanity check*) |
+| S2 | 5 | Acak seragam (seed 7) |
+| S3 | 6 | Dua klaster |
+| S4 | 8 | Kolinear |
+| S5 | 10 | Acak seragam (seed 42), batas atas $n$ |
+| S6 | 8 | Melingkar (banyak jarak seri) |
+| S7 | 1 | Kasus tepi |
+
+Kolom `acuan_awal.biaya_optimal_km` pada tiap berkas adalah nilai acuan dari skrip verifikasi awal; implementasi harus mereproduksinya. Skenario akan diperluas menjadi 21 pada Milestone 4.
 
 ---
 
 ## 📁 Struktur Repositori
+
 ```text
-├── docs/               # Berkas proposal dan dokumentasi proyek
-├── src/                # Kode sumber algoritma (A*, Greedy, Prompt LLM)
-├── data/               # Scenario data uji koordinat/graf lokasi
+├── docs/               # Proposal M1 dan dokumen rancangan M2 (.docx)
+├── data/               # Skenario uji S1–S7 (JSON)
+├── src/                # Kode sumber (kerangka; diisi mulai Milestone 3)
+│   └── llm/            # Prompt builder, validator, dan fallback
+├── tests/              # Pengujian data dan heuristik
 ├── README.md           # Informasi umum proyek
-└── requirements.txt    # Dependensi library Python
+└── requirements.txt    # Dependensi Python
+```
+
+---
+
+## ▶️ Cara Menjalankan
+
+```bash
+pip install -r requirements.txt
+pytest
+```
+
+Saat ini `tests/test_data.py` sudah berjalan (memeriksa format dan nilai acuan data). `tests/test_heuristics.py` otomatis dilewati (*skip*) sampai fungsi di `src/heuristics.py` diimplementasikan. Perintah menjalankan algoritma, konfigurasi LLM (kunci API lewat variabel lingkungan, tidak di-*commit*), serta contoh masukan/keluaran akan ditambahkan pada Milestone 3–4.
+
+---
+
+## 🗓️ Status Proyek
+
+- [x] **M1** — Proposal dan pembuatan repositori
+- [x] **M2** — Dokumen rancangan (arsitektur, pemilihan teknik, bukti *admissibility*, rancangan LLM, skenario S1–S7, metrik dan *baseline*)
+- [ ] **M3** — Prototipe berjalan pada minimal 5 kasus uji
+- [ ] **M4** — Integrasi LLM, evaluasi (minimal 20 kasus uji), dan analisis etika
+- [ ] **M5** — Presentasi, laporan akhir, dan repositori final
+
+---
+
+## 📝 Penggunaan AI
+
+Penggunaan asisten AI generatif dinyatakan pada **Lampiran A** dokumen M2 (`docs/`). Berkas yang dibuat dengan bantuan AI diberi keterangan pada komentar di bagian atas berkas tersebut.
