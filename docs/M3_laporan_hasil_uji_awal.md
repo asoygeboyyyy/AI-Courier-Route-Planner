@@ -72,4 +72,4 @@ LLM hanya menyusun bahasa draf notifikasi dari rute dan ETA yang dihasilkan algo
 | Anggota | Artefak / commit | Keterangan |
 | --- | --- | --- |
 | Hafidz | `src/heuristics.py`, `src/search.py`, `src/data_loader.py`, `src/run_experiments.py`, `tests/`, `data/`, `results/`, `docs/`, `README.md` | Menjalankan, menguji, dan meng-commit kode (dibuat dengan bantuan AI); menyusun laporan ini |
-| Arya | (isi sendiri sesuai pekerjaan yang benar-benar dilakukan) | (isi sendiri) |
+| Arya | Belum ada commit pada milestone ini | Belum ada commit pada milestone ini karena kendala perangkat; akan berkontribusi pada M4 (komponen LLM, data uji tambahan, evaluasi) |
