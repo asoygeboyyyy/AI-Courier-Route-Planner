@@ -92,11 +92,12 @@ Kolom `acuan_awal.biaya_optimal_km` pada tiap berkas adalah nilai acuan dari skr
 ## 📁 Struktur Repositori
 
 ```text
-├── docs/               # Proposal M1 dan dokumen rancangan M2 (.docx)
+├── docs/               # Proposal M1, dokumen rancangan M2, dan laporan hasil uji awal M3
 ├── data/               # Skenario uji S1–S7 (JSON)
-├── src/                # Kode sumber (kerangka; diisi mulai Milestone 3)
-│   └── llm/            # Prompt builder, validator, dan fallback
-├── tests/              # Pengujian data dan heuristik
+├── results/            # Hasil uji awal (CSV dan Markdown), dibuat oleh src.run_experiments
+├── src/                # Heuristik, pencarian, pemuat data, runner (geometry.py dan reference.py masih kerangka)
+│   └── llm/            # Kerangka Milestone 4: prompt builder, validator, dan fallback
+├── tests/              # Pengujian data, heuristik, dan pencarian
 ├── README.md           # Informasi umum proyek
 └── requirements.txt    # Dependensi Python
 ```
@@ -105,12 +106,36 @@ Kolom `acuan_awal.biaya_optimal_km` pada tiap berkas adalah nilai acuan dari skr
 
 ## ▶️ Cara Menjalankan
 
+Prasyarat: Python 3.10+. Jalankan semua perintah dari **root repositori**. (Di Windows dengan beberapa instalasi Python, gunakan `py` sebagai pengganti `python`.)
+
 ```bash
+# 1) pasang dependensi
 pip install -r requirements.txt
-pytest
+
+# 2) jalankan semua metode (UCS, A*(h1), A*(h2), Greedy(h1)) pada semua skenario di data/
+python -m src.run_experiments
+#    hasil: results/hasil_uji_awal.csv dan results/hasil_uji_awal.md
+
+# 3) jalankan seluruh pengujian
+python -m pytest
 ```
 
-Saat ini `tests/test_data.py` sudah berjalan (memeriksa format dan nilai acuan data). `tests/test_heuristics.py` otomatis dilewati (*skip*) sampai fungsi di `src/heuristics.py` diimplementasikan. Perintah menjalankan algoritma, konfigurasi LLM (kunci API lewat variabel lingkungan, tidak di-*commit*), serta contoh masukan/keluaran akan ditambahkan pada Milestone 3–4.
+Kolom `status` pada hasil bernilai `berhasil`, `gagal`, atau `belum diimplementasikan`. Hasil yang diharapkan: `28/28 kasus berhasil` dan `99 passed`.
+
+**Contoh keluaran** (`python -m src.run_experiments`):
+
+```text
+28/28 kasus berhasil. Hasil: results/hasil_uji_awal.csv
+ S1 UCS         berhasil                 biaya=8.0 expanded=13
+ S1 A*(h1)      berhasil                 biaya=8.0 expanded=12
+ S1 A*(h2)      berhasil                 biaya=8.0 expanded=7
+ S1 Greedy(h1)  berhasil                 biaya=8.0 expanded=9
+ S2 UCS         berhasil                 biaya=18.659 expanded=81
+ S2 A*(h1)      berhasil                 biaya=18.659 expanded=75
+...
+```
+
+Konfigurasi LLM (kunci API lewat variabel lingkungan, tidak di-*commit*) dan contoh keluaran pesan akan ditambahkan pada Milestone 4.
 
 ---
 
@@ -118,7 +143,7 @@ Saat ini `tests/test_data.py` sudah berjalan (memeriksa format dan nilai acuan d
 
 - [x] **M1** — Proposal dan pembuatan repositori
 - [x] **M2** — Dokumen rancangan (arsitektur, pemilihan teknik, bukti *admissibility*, rancangan LLM, skenario S1–S7, metrik dan *baseline*)
-- [ ] **M3** — Prototipe berjalan pada minimal 5 kasus uji
+- [x] **M3** — Prototipe berjalan pada S1–S7 (28 kombinasi skenario dan metode), hasil uji awal di `results/` dan `docs/`
 - [ ] **M4** — Integrasi LLM, evaluasi (minimal 20 kasus uji), dan analisis etika
 - [ ] **M5** — Presentasi, laporan akhir, dan repositori final
 
